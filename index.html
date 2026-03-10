@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌌 霓虹宇宙：粒子之旅</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 50%, #0f0f2a 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 0, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 200, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 0, 150, 0.05) 0%, transparent 30%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        h1 {
+            color: #fff;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 
+                0 0 10px rgba(0, 200, 255, 0.8),
+                0 0 20px rgba(0, 200, 255, 0.6),
+                0 0 30px rgba(0, 200, 255, 0.4),
+                0 0 40px rgba(120, 0, 255, 0.6);
+            animation: glow 2s ease-in-out infinite alternate;
+            z-index: 10;
+            position: relative;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 
+                    0 0 10px rgba(0, 200, 255, 0.8),
+                    0 0 20px rgba(0, 200, 255, 0.6),
+                    0 0 30px rgba(0, 200, 255, 0.4);
+            }
+            to {
+                text-shadow: 
+                    0 0 20px rgba(0, 200, 255, 1),
+                    0 0 30px rgba(0, 200, 255, 0.8),
+                    0 0 40px rgba(0, 200, 255, 0.6),
+                    0 0 50px rgba(120, 0, 255, 0.8);
+            }
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            z-index: 10;
+            position: relative;
+        }
+
+        #gameCanvas {
+            border: 2px solid rgba(0, 200, 255, 0.3);
+            border-radius: 15px;
+            box-shadow: 
+                0 0 20px rgba(0, 200, 255, 0.3),
+                0 0 40px rgba(120, 0, 255, 0.2),
+                inset 0 0 60px rgba(0, 0, 0, 0.5);
+            cursor: crosshair;
+            z-index: 10;
+            position: relative;
+            background: rgba(10, 10, 30, 0.8);
+        }
+
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1em;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-nebula {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-supernova {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-galaxy {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .btn-clear {
+            background: linear-gradient(135deg, #434343 0%, #2c3e50 100%);
+            color: white;
+        }
+
+        .btn-rainbow {
+            background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #54a0ff);
+            background-size: 300% 300%;
+            color: white;
+            animation: rainbow 3s ease infinite;
+        }
+
+        @keyframes rainbow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .stats {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 0.9em;
+            border: 1px solid rgba(0, 200, 255, 0.3);
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+
+        .stats div {
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stats .icon {
+            font-size: 1.2em;
+        }
+
+        .instructions {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9em;
+            border: 1px solid rgba(120, 0, 255, 0.3);
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .color-option {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .color-option:hover {
+            transform: scale(1.2);
+        }
+
+        .color-option.active {
+            border-color: #fff;
+            box-shadow: 0 0 15px currentColor;
+        }
+
+        .color-cyan { background: linear-gradient(135deg, #00f2fe, #4facfe); }
+        .color-purple { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .color-pink { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .color-gold { background: linear-gradient(135deg, #feca57, #ff9f43); }
+        .color-green { background: linear-gradient(135deg, #10dc60, #00b894); }
+
+        .combo-display {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3em;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 20px currentColor;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 100;
+            animation: none;
+        }
+
+        .combo-display.show {
+            animation: comboPop 0.5s ease-out;
+        }
+
+        @keyframes comboPop {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <h1>🌌 霓虹宇宙：粒子之旅</h1>
+    <p class="subtitle">创造属于你的星际艺术</p>
+    
+    <canvas id="gameCanvas" width="900" height="600"></canvas>
+    
+    <div class="controls">
+        <button class="btn-nebula" onclick="createNebula()">☁️ 星云爆发</button>
+        <button class="btn-supernova" onclick="createSupernova()">💥 超新星</button>
+        <button class="btn-galaxy" onclick="createGalaxy()">🌀 银河漩涡</button>
+        <button class="btn-rainbow" onclick="createRainbow()">🌈 彩虹雨</button>
+        <button class="btn-clear" onclick="clearCanvas()">🗑️ 清空</button>
+    </div>
+    
+    <div class="color-picker">
+        <div class="color-option color-cyan active" data-color="cyan" onclick="selectColor('cyan')"></div>
+        <div class="color-option color-purple" data-color="purple" onclick="selectColor('purple')"></div>
+        <div class="color-option color-pink" data-color="pink" onclick="selectColor('pink')"></div>
+        <div class="color-option color-gold" data-color="gold" onclick="selectColor('gold')"></div>
+        <div class="color-option color-green" data-color="green" onclick="selectColor('green')"></div>
+    </div>
+    
+    <div class="stats">
+        <div><span class="icon">✨</span> 粒子数：<span id="particleCount">0</span></div>
+        <div><span class="icon">🎨</span> 连击：<span id="combo">0</span></div>
+        <div><span class="icon">⭐</span> 得分：<span id="score">0</span></div>
+    </div>
+    
+    <div class="instructions">
+        🖱️ 在画布上移动鼠标创造粒子轨迹 | 点击鼠标左键加速 | 尝试组合不同效果！
+    </div>
+    
+    <div class="combo-display" id="comboDisplay"></div>
+
+    <script src="game.js"></script>
+</body>
+</html>
